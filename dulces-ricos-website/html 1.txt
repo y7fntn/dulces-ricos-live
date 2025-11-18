@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dulces Ricos | Mouthwatering Dulces Enchilados - Fresh & Spicy</title>
+  <meta name="description" content="Experience dulces enchilados like never before: Sweet & Spicy Mango, Chamoy mixes, custom packs. Made in Las Vegas, worldwide shipping. 100% fresh guaranteed!">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#fff;color:#000;margin:0}
+    .navbar{background:#fff;border-bottom:1px solid #eee;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .hero{background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),url('https://images.unsplash.com/photo-1606914469595-0ce1576b9e72?auto=format&fit=crop&q=80') center/cover;height:80vh;display:flex;align-items:center;color:#000;text-align:center}
+    .btn-cta{background:#ff006e;color:#fff;border:none;padding:12px 30px;border-radius:8px;font-weight:600;transition:.3s}
+    .btn-cta:hover{background:#ff3388}
+    .product-card{border:1px solid #eee;border-radius:16px;overflow:hidden;transition:.3s;box-shadow:0 4px 20px rgba(0,0,0,.03)}
+    .product-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(255,0,110,.1)}
+    .price{color:#ff006e;font-size:1.8rem;font-weight:700}
+    .rating{color:#ffc107}
+    .whatsapp-float{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#25d366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 20px rgba(0,0,0,.3);z-index:9999;text-decoration:none}
+    .lang-toggle{position:fixed;top:20px;right:20px;z-index:1000;background:#fff;padding:8px 16px;border-radius:50px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+    .offcanvas{background:#fff;color:#000}
+    .quantity-btn{width:36px;height:36px;border-radius:50%;background:#f8f9fa;border:none;font-weight:bold}
+    footer{background:#f8f9fa;color:#666;border-top:1px solid #eee}
+  </style>
+</head>
+<body onload="loadCart();detectLanguage()">
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand fs-3 fw-bold" href="#">Dulces Ricos</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+      <i class="fas fa-shopping-cart fs-4"></i>
+      <span id="cart-badge" class="badge bg-danger rounded-pill ms-2" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="btn btn-sm me-2" onclick="setLanguage('en')">EN</button>
+  <button class="btn btn-sm" onclick="setLanguage('es')">ES</button>
+</div>
+
+<!-- Hero / Promo Section -->
+<section class="hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <h1 class="display-3 mb-3" data-en="Dulces Ricos" data-es="Dulces Ricos">Dulces Ricos</h1>
+        <p class="lead fs-2 mb-4" data-en="Experience our mouthwatering dulces enchilados! Sweet & spicy perfection." data-es="¡Prueba nuestros dulces enchilados deliciosos! Dulce y picoso perfecto.">Experience our mouthwatering dulces enchilados!</p>
+        <p class="fs-4 mb-4 fw-bold text-danger" data-en="5% OFF ALL ORDERS • Now Shipping Worldwide from Las Vegas" data-es="5% OFF EN TODOS LOS PEDIDOS • Envíos Mundiales desde Las Vegas">5% OFF ALL ORDERS • Now Shipping Worldwide!</p>
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <input type="email" class="form-control form-control-lg mb-3" id="promoEmail" placeholder="Enter your email for promo code" data-en-placeholder="Enter your email for promo code" data-es-placeholder="Ingresa tu email para código de promo">
+            <button class="btn btn-cta btn-lg w-100" onclick="getPromo()" data-en="Get 5% Off Now!" data-es="¡Obtén 5% Off Ahora!">Get 5% Off Now!</button>
+          </div>
+        </div>
+        <div class="mt-4 fs-5"><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i> <span data-en="5/5" data-es="5/5">5/5</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Over 1LB Intro -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="display-5 mb-4" data-en="Over 1LB of Dulces Enchilados" data-es="Más de 1LB de Dulces Enchilados">Over 1LB of Dulces Enchilados</h2>
+    <p class="lead fs-5" data-en="Dulces Ricos introduces a whole new experience for your cravings: classic dry coated sweet & spice, or finger-licking wet styles. Made with love in Las Vegas! Worldwide shipping." data-es="Dulces Ricos presenta una experiencia completamente nueva para tus antojos: dulce y especias con recubrimiento seco clásico, o estilos húmedos que te harán lamerte los dedos. ¡Hecho con amor en Las Vegas! Envíos mundiales.">Dulces Ricos introduces a whole new experience...</p>
+    <div class="mt-3 fs-5"><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i> <span data-en="5/5" data-es="5/5">5/5</span></div>
+  </div>
+</section>
+
+<!-- Popular Megamix -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center display-5 mb-5" data-en="The Popular Megamix (Over 1LB)" data-es="El Popular Megamix (Más de 1LB)">The Popular Megamix (Over 1LB)</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="product-card h-100"><img src="https://mychilitos.com/cdn/shop/files/MuchoMango_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Sweet & Spicy Mango Megamix with chamoy and Tajín" loading="lazy"><div class="card-body text-center"><h5 data-en="Sweet & Spicy Mango (Original Favorite)" data-es="Mango Dulce y Picoso (Favorito Original)">Sweet & Spicy Mango</h5><p class="small" data-en="Gummy Worms, Peach Rings, Watermelon Rings, Strawberry Belts, Manguitos. ¡Puro fuego dulce!" data-es="Gomitas de gusano, anillos de durazno, anillos de sandía, cinturones de fresa, manguitos. ¡Puro fuego dulce!">Gummy Worms, Peach Rings...</p><p class="price">$18.99</p><button class="btn btn-cta w-100" onclick="addToCart('Sweet & Spicy Mango Megamix',18.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+      <div class="col-md-4"><div class="product-card h-100"><img src="https://mychilitos.com/cdn/shop/files/ChilitosMixto_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Irresistible Chamoy Megamix dripping wet" loading="lazy"><div class="card-body text-center"><h5 data-en="Irresistible Chamoy" data-es="Chamoy Irresistible">Irresistible Chamoy</h5><p class="small" data-en="Same mix, dripping wet chamoy style. Candy variation subject to availability." data-es="Mismo mix, estilo chamoy húmedo goteante. Variación de dulces sujeta a disponibilidad.">Same mix, dripping wet...</p><p class="price">$19.99</p><button class="btn btn-cta w-100" onclick="addToCart('Irresistible Chamoy Megamix',19.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+      <div class="col-md-4"><div class="product-card h-100"><img src="https://mychilitos.com/cdn/shop/files/WatermelonPatch_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Watermelon Chamoy Megamix tangy twist" loading="lazy"><div class="card-body text-center"><h5 data-en="Watermelon Chamoy" data-es="Chamoy de Sandía">Watermelon Chamoy</h5><p class="small" data-en="Tangy watermelon twist on the classic. 100% freshly sealed, guaranteed." data-es="Giro picante de sandía en el clásico. 100% sellado fresco, garantizado.">Tangy watermelon twist...</p><p class="price">$19.99</p><button class="btn btn-cta w-100" onclick="addToCart('Watermelon Chamoy Megamix',19.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+    </div>
+    <div class="text-center mt-4"><button class="btn btn-cta btn-lg" onclick="document.getElementById('cartOffcanvas').classList.add('show')" data-en="Order Megamix Now!" data-es="¡Ordena el Megamix Ahora!">Order Megamix Now!</button></div>
+    <div class="text-center mt-3 fs-5"><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i> <span data-en="5/5" data-es="5/5">5/5</span></div>
+  </div>
+</section>
+
+<!-- 10oz/8oz Custom Packs -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center display-5 mb-5" data-en="10oz / 8oz Custom Packs" data-es="Paquetes Personalizados 10oz / 8oz">10oz / 8oz Custom Packs</h2>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="product-card"><img src="https://soldias.com/cdn/shop/files/DulcesEnchiladosMangoGummies5oz_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Sweet & Spice Mango Custom Pack unlimited flavors" loading="lazy"><div class="card-body"><h5 data-en="Sweet & Spice Mango" data-es="Mango Dulce y Especiado">Sweet & Spice Mango</h5><p data-en="Unlimited flavors: Peach Rings, Gummy Worms, Skittles, Sour Belts, or your fave. ¡Elige y enchilamos!" data-es="Sabores ilimitados: Anillos de durazno, gomitas de gusano, Skittles, cinturones ácidos, o tu favorito. ¡Elige y enchilamos!">Unlimited flavors...</p><p class="price">$12.99 (10oz)</p><button class="btn btn-cta w-100" onclick="addToCart('Sweet & Spice Mango Custom',12.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+      <div class="col-md-6"><div class="product-card"><img src="https://mychilitos.com/cdn/shop/files/MuchoMango_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Fiery Tamarind Custom with Gushers and Nerds" loading="lazy"><div class="card-body"><h5 data-en="Fiery Tamarind (Mango or Watermelon)" data-es="Tamarindo Fuego (Mango o Sandía)">Fiery Tamarind</h5><p data-en="Fiery kick with Gushers, Nerd Clusters, Life Savers. Wet or dry – you decide." data-es="Patada ardiente con Gushers, racimos de Nerds, Life Savers. Húmedo o seco – tú decides.">Fiery kick...</p><p class="price">$13.99 (10oz)</p><button class="btn btn-cta w-100" onclick="addToCart('Fiery Tamarind Custom',13.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+    </div>
+    <div class="text-center mt-4"><button class="btn btn-cta btn-lg" onclick="document.getElementById('cartOffcanvas').classList.add('show')" data-en="Customize Yours" data-es="Personaliza el Tuyo">Customize Yours</button></div>
+    <div class="text-center mt-3 fs-5"><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i> <span data-en="5/5" data-es="5/5">5/5</span></div>
+  </div>
+</section>
+
+<!-- Blowpops & Rim Dips -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center display-5 mb-5" data-en="Blowpops & Rim Dips" data-es="Blowpops y Dips de Borde">Blowpops & Rim Dips</h2>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="product-card"><img src="https://i.etsystatic.com/30524109/r/il/5f9b2c/3538081040/il_794xN.3538081040_8h3e.jpg" class="card-img-top" alt="5 Pack Chamoy Covered Blow Pop Lollipop with Tajin" loading="lazy"><div class="card-body"><h5 data-en="5 Pack Blowpops" data-es="Paquete de 5 Blowpops">5 Pack Blowpops</h5><p data-en="Flavors: Strawberry, Grape, Cherry, Watermelon, Green Apple. Coated in Sweet&Spice Mango, Chamoy, or Watermelon." data-es="Sabores: Fresa, uva, cereza, sandía, manzana verde. Cubiertos en Mango Dulce&Especiado, Chamoy o Sandía.">Flavors: Strawberry...</p><p class="price">$8.99</p><button class="btn btn-cta w-100" onclick="addToCart('5 Pack Blowpops',8.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+      <div class="col-md-6"><div class="product-card"><img src="https://michidip.com/cdn/shop/files/MichiDipOriginal_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Chamoy Rim Dip paste for enhancing candy and drinks" loading="lazy"><div class="card-body"><h5 data-en="Rim Dips" data-es="Dips de Borde">Rim Dips</h5><p data-en="Enhance any candy! 3 styles: Irresistible Chamoy, Watermelon, Sweet&Spice. ¡Perfecto para dipping!" data-es="¡Mejora cualquier dulce! 3 estilos: Chamoy irresistible, sandía, dulce&especiado. ¡Perfecto para mojar!">Enhance any candy...</p><p class="price">$6.99</p><button class="btn btn-cta w-100" onclick="addToCart('Rim Dips',6.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+    </div>
+    <div class="text-center mt-3 fs-5"><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i> <span data-en="5/5" data-es="5/5">5/5</span></div>
+  </div>
+</section>
+
+<!-- Fiery Tamarind & Chili-Fruit -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center display-5 mb-5" data-en="Fiery Tamarind & Chili-Fruit" data-es="Tamarindo Fuego y Fruta con Chili">Fiery Tamarind & Chili-Fruit</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="product-card"><img src="https://www.amazon.com/images/I/61q1X0Z0f-L._AC_SL1500_.jpg" class="card-img-top" alt="Fiery Tamarind Mango with gummy worms and cherry bombs" loading="lazy"><div class="card-body text-center"><h5 data-en="Fiery Tamarind Mango (Over 1LB)" data-es="Tamarindo Fuego Mango (Más de 1LB)">Fiery Tamarind Mango</h5><p data-en="Gummy Worms, Peach Rings, Cherry Bombs. Tangy zing! Sizes: 10oz $12.99 | 8oz $10.99" data-es="Gomitas de gusano, anillos de durazno, bombas de cereza. ¡Zing picante! Tamaños: 10oz $12.99 | 8oz $10.99">Gummy Worms...</p><button class="btn btn-cta w-100" onclick="addToCart('Fiery Tamarind Mango',12.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+      <div class="col-md-4"><div class="product-card"><img src="https://www.amazon.com/images/I/71Z1L3X0JEL._AC_SL1500_.jpg" class="card-img-top" alt="Fiery Tamarind Watermelon with watermelon rings" loading="lazy"><div class="card-body text-center"><h5 data-en="Fiery Tamarind Watermelon" data-es="Tamarindo Fuego Sandía">Fiery Tamarind Watermelon</h5><p data-en="Watermelon Rings, Manguitos. ¡Explosión de sabor!" data-es="Anillos de sandía, manguitos. ¡Explosión de sabor!">Watermelon Rings...</p><p class="price">From $10.99</p><button class="btn btn-cta w-100" onclick="addToCart('Fiery Tamarind Watermelon',10.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+      <div class="col-md-4"><div class="product-card"><img src="https://mychilitos.com/cdn/shop/files/MuchoMango_1024x1024@2x.jpg?v=1692846123" class="card-img-top" alt="Delicious Chili-Fruit Mango or Pineapple dry coated" loading="lazy"><div class="card-body text-center"><h5 data-en="Delicious Chili-Fruit (Mango or Pineapple) 10oz/8oz" data-es="Fruta con Chili Deliciosa (Mango o Piña) 10oz/8oz">Delicious Chili-Fruit</h5><p data-en="Latest hit: Dry chili on fruit candies. ¡Fresco y picoso!" data-es="Último éxito: Chili seco en dulces de fruta. ¡Fresco y picoso!">Latest hit...</p><p class="price">$11.99</p><button class="btn btn-cta w-100" onclick="addToCart('Chili-Fruit Mango',11.99)" data-en="Add to Cart" data-es="Añadir al Carrito">Add to Cart</button></div></div></div>
+    </div>
+    <div class="text-center mt-3 fs-5"><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i><i class="fas fa-star rating"></i> <span data-en="5/5" data-es="5/5">5/5</span></div>
+  </div>
+</section>
+
+<!-- Custom Events -->
+<section class="py-5 bg-light text-center">
+  <div class="container">
+    <h2 class="display-5 mb-5" data-en="Make Your Event Special • Custom Packages" data-es="Haz Tu Evento Especial • Paquetes Personalizados">Make Your Event Special</h2>
+    <p class="lead fs-5" data-en="Choose your candy (Skittles, Starbursts, Gushers, or anything!), pick size & style. Party platters for any occasion. ¡Hazlo único!" data-es="Elige tu dulce (Skittles, Starbursts, Gushers o lo que sea!), elige tamaño y estilo. Bandejas para fiestas para cualquier ocasión. ¡Hazlo único!">Choose your candy...</p>
+    <button class="btn btn-cta btn-lg" onclick="document.getElementById('cartOffcanvas').classList.add('show')" data-en="Tell Us Your Craving" data-es="Cuéntanos Tu Antojo">Tell Us Your Craving</button>
+  </div>
+</section>
+
+<!-- Cart Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" data-en="Your Cart" data-es="Tu Carrito">Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body" id="cart-items">Your cart is empty</div>
+  <div class="offcanvas-footer p-4 border-top">
+    <div class="d-flex justify-content-between mb-3 fs-4 fw-bold"><span data-en="Total" data-es="Total">Total</span><span id="cart-total">$0.00</span></div>
+    <button class="btn btn-cta w-100 btn-lg" onclick="checkout()" id="checkout-btn" data-en="Checkout with Stripe" data-es="Pagar con Stripe">Checkout with Stripe</button>
+    <small class="text-center d-block mt-2 text-muted" data-en="Apple Pay • Google Pay • Card • Worldwide Shipping" data-es="Apple Pay • Google Pay • Tarjeta • Envíos Mundiales">Apple Pay • Google Pay • Card</small>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="py-5 text-center">
+  <div class="container">
+    <h5 data-en="100% Satisfaction Guaranteed • YES, IT'S THAT DELICIOUS!" data-es="¡100% Garantía de Satisfacción • SÍ, ES TAN DELICIOSO!">100% Satisfaction Guaranteed!</h5>
+    <p class="mb-4" data-en="Made in Las Vegas • Worldwide Shipping • 100% Freshly Sealed Every Time" data-es="Hecho en Las Vegas • Envíos Mundiales • 100% Sellado Fresco Cada Vez">Made in Las Vegas • Worldwide Shipping</p>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+          <input type="email" name="email" class="form-control mb-3" placeholder="Email for updates & promos" required data-en-placeholder="Email for updates & promos" data-es-placeholder="Email para actualizaciones y promos">
+          <button type="submit" class="btn btn-cta w-100" data-en="Sign Up for 5% Off Next Visit" data-es="Regístrate para 5% Off en Próxima Visita">Sign Up for 5% Off</button>
+        </form>
+      </div>
+    </div>
+    <p class="mt-4 fs-5">
+      <a href="https://instagram.com/noctaangel" target="_blank" class="mx-3 text-dark"><i class="fab fa-instagram fa-2x"></i> @noctaangel</a>
+      <a href="https://wa.me/13057446713" target="_blank" class="mx-3 text-success"><i class="fab fa-whatsapp fa-2x"></i> (305) 744-6713</a>
+    </p>
+    <p class="text-muted small">© 2025 Dulces Ricos | All Rights Reserved | <a href="/privacy" class="text-muted">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/13057446713?text=Hi! I'd like to order from Dulces Ricos!" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const stripe = Stripe('pk_test_TYooMQauvdEDq54NiTphI7jx'); // Replace with your real key
+  let cart = [];
+
+  function detectLanguage() {
+    const lang = navigator.language.startsWith('es') ? 'es' : 'en';
+    setLanguage(lang);
+  }
+
+  function setLanguage(lang) {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = lang === 'es' ? (el.getAttribute('data-es') || el.getAttribute('data-en')) : el.getAttribute('data-en');
+    });
+    // Update placeholders
+    document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+      el.placeholder = lang === 'es' ? el.getAttribute('data-es-placeholder') : el.getAttribute('data-en-placeholder');
+    });
+    localStorage.setItem('lang', lang);
+  }
+
+  function loadCart() { cart = JSON.parse(localStorage.getItem('dulcesricos_cart') || '[]'); updateUI(); }
+  function saveCart() { localStorage.setItem('dulcesricos_cart', JSON.stringify(cart)); updateUI(); }
+  function updateUI() {
+    const badge = document.getElementById('cart-badge');
+    const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+    badge.style.display = totalItems > 0 ? 'inline' : 'none';
+    badge.textContent = totalItems;
+    renderCart();
+  }
+  function addToCart(name, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) existing.quantity++;
+    else cart.push({ name, price, quantity: 1 });
+    saveCart();
+    alert('Added to cart!');
+  }
+  function changeQuantity(idx, delta) {
+    cart[idx].quantity += delta;
+    if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+    saveCart();
+  }
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    if (cart.length === 0) {
+      container.innerHTML = '<p class="text-center text-muted">Your cart is empty</p>';
+      document.getElementById('cart-total').textContent = '$0.00';
+      return;
+    }
+    let html = '', subtotal = 0;
+    cart.forEach((item, i) => {
+      const lineTotal = item.price * item.quantity;
+      subtotal += lineTotal;
+      html += `<div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+        <div class="flex-grow-1"><h6 class="mb-1">${item.name}</h6><small>$${item.price.toFixed(2)} each</small></div>
+        <div class="d-flex align-items-center">
+          <button class="quantity-btn me-2" onclick="changeQuantity(${i}, -1)">–</button>
+          <span class="mx-2 fw-bold">${item.quantity}</span>
+          <button class="quantity-btn ms-2" onclick="changeQuantity(${i}, 1)">+</button>
+        </div>
+      </div>`;
+    });
+    const shipping = 9.99;
+    const total = subtotal + shipping;
+    html += `<p class="d-flex justify-content-between mt-3"><span>Shipping</span><span>$9.99</span></p>
+             <p class="d-flex justify-content-between fs-5 fw-bold"><span>Total</span><span>$${total.toFixed(2)}</span></p>`;
+    container.innerHTML = html;
+    document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+  }
+  async function checkout() {
+    if (cart.length === 0) return alert('Cart empty');
+    document.getElementById('checkout-btn').disabled = true;
+    document.getElementById('checkout-btn').textContent = 'Redirecting...';
+    const res = await fetch('/api/create-checkout-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cart })
+    });
+    const { id } = await res.json();
+    stripe.redirectToCheckout({ sessionId: id });
+  }
+  function getPromo() {
+    const email = document.getElementById('promoEmail').value;
+    if (email) {
+      alert('Thanks! Check your email for 5% off code.');
+    }
+  }
+</script>
+</body>
+</html>

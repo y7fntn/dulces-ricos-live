@@ -1,0 +1,25 @@
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { cart } = req.body;
+  const line_items = cart.map(item => ({
+    price_data: {
+      currency: 'usd',
+      product_data: { name: item.name },
+      unit_amount: Math.round(item.price * 100),
+    },
+    quantity: item.quantity || 1,
+  }));
+  const session = await stripe.checkout.sessions.create({
+    payment_method_types: ['card'],
+    line_items,
+    phone_number_collection: { enabled: true },
+    shipping_address_collection: { allowed_countries: ['US','CA','MX','GB','PR'] },
+    shipping_options: [{ shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: 999, currency: 'usd' }, display_name: 'Standard Shipping' } }],
+    mode: 'payment',
+    success_url: `${req.headers.origin}/success.html`,
+    cancel_url: `${req.headers.origin}/cancel.html`,
+  });
+  res.json({ id: session.id });
+};
